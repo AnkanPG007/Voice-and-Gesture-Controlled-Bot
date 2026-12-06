@@ -1,0 +1,13 @@
+# --- Web server ---
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+requests==2.32.3
+python-dotenv==1.0.1
+
+# --- The brain ---
+# !!! CHANGE THESE to EXACTLY the versions your teammate used for training !!!
+# Ask them to run:  python -c "import sklearn, joblib, numpy; print(sklearn.__version__, joblib.__version__, numpy.__version__)"
+# If robot_brain.py also imports pandas (or anything else), add it here too.
+scikit-learn==1.5.2
+joblib==1.4.2
+numpy==1.26.4

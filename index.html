@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot Car (placeholder page)</title>
+</head>
+<body style="font-family:sans-serif;max-width:480px;margin:2em auto;padding:0 1em">
+  <h2>Robot Car - placeholder page</h2>
+  <p>Your teammate replaces this folder's files with the real page.</p>
+  <input id="t" placeholder="type a command" style="width:70%;padding:8px">
+  <button onclick="send()" style="padding:8px">Send</button>
+  <button onclick="stopCar()" style="padding:8px;background:#c00;color:#fff">STOP</button>
+  <pre id="out"></pre>
+  <script>
+    // Same server, so relative URLs work (no CORS problem).
+    async function send() {
+      const r = await fetch("/api/command", {method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({text: document.getElementById("t").value})});
+      document.getElementById("out").textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    async function stopCar() {
+      const r = await fetch("/api/stop", {method:"POST"});
+      document.getElementById("out").textContent = JSON.stringify(await r.json(), null, 2);
+    }
+  </script>
+</body>
+</html>
